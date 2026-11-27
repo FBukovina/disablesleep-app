@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DisableSleep for macOS — Close the lid. Keep everything running.</title>
+  <meta name="description" content="Free native Swift 6 macOS menu bar utility that keeps your MacBook, SSH sessions, builds, and AI agents running while the lid is closed — with zero password popups and automatic crash-safe sleep recovery." />
+  <meta name="theme-color" content="#090b10" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="DisableSleep for macOS — Close the lid. Keep everything running." />
+  <meta property="og:description" content="Instant 1-click lid-closed awake mode for MacBooks. Native Swift 6 menu bar app with XPC helper, countdown timers, low-battery guard, and kernel crash safety. 100% free." />
+  <meta property="og:image" content="https://fbukovina.github.io/disablesleep-app/assets/app-icon.png" />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="apple-touch-icon" href="./assets/app-icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="ambient-glow ambient-glow-top" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-right" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <img src="./assets/app-icon.png" alt="DisableSleep app icon" class="brand-icon" width="32" height="32" />
+        <span class="brand-name">DisableSleep</span>
+        <span class="version-pill" data-version-pill>v1.0.0</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#comparison">Why DisableSleep</a>
+        <a href="#install">Install</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <a
+        href="https://github.com/FBukovina/disablesleep-app/releases/latest/download/DisableSleep-1.0.0.dmg"
+        class="btn btn-amber btn-sm"
+        data-dmg-link
+      >
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+          <path d="M8 1.5a.75.75 0 0 1 .75.75v6.69l2.22-2.22a.75.75 0 1 1 1.06 1.06l-3.5 3.5a.75.75 0 0 1-1.06 0l-3.5-3.5a.75.75 0 1 1 1.06-1.06l2.22 2.22V2.25A.75.75 0 0 1 8 1.5ZM2.75 13a.75.75 0 0 0 0 1.5h10.5a.75.75 0 0 0 0-1.5H2.75Z"/>
+        </svg>
+        <span>Download Free</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span>100% Free &bull; Native Swift 6 &bull; macOS 13 Ventura+</span>
+          </div>
+
+          <h1>
+            Close the lid.<br />
+            <span class="text-gradient-amber">Keep everything running.</span>
+          </h1>
+
+          <p class="hero-lead">
+            A lightweight macOS menu bar utility that keeps background AI agents, SSH sessions, builds, renders, and downloads running <strong>even while your MacBook lid is shut</strong> — with zero password popups and automatic crash-safe sleep recovery.
+          </p>
+
+          <div class="cta-group">
+            <a
+              href="https://github.com/FBukovina/disablesleep-app/releases/latest/download/DisableSleep-1.0.0.dmg"
+              class="btn btn-amber btn-lg"
+              data-dmg-link
+            >
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M10 2.5a.85.85 0 0 1 .85.85v7.79l2.6-2.6a.85.85 0 1 1 1.2 1.2l-4.05 4.05a.85.85 0 0 1-1.2 0L5.35 9.74a.85.85 0 1 1 1.2-1.2l2.6 2.6V3.35A.85.85 0 0 1 10 2.5ZM3.5 15.8a.85.85 0 0 0 0 1.7h13a.85.85 0 0 0 0-1.7h-13Z"/>
+              </svg>
+              <span>Download for macOS &mdash; Free</span>
+            </a>
+
+            <a
+              href="https://github.com/FBukovina/disablesleep-app/releases/latest/download/DisableSleep-1.0.0-macOS.zip"
+              class="btn btn-ghost btn-lg"
+              data-zip-link
+            >
+              <span>Direct .zip</span>
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <span data-release-meta>Version 1.0.0 &bull; Universal (Apple Silicon &amp; Intel) &bull; 1.7 MB DMG</span>
+            <span class="meta-sep">&bull;</span>
+            <a href="https://github.com/FBukovina/disablesleep-app/releases/latest" target="_blank" rel="noopener">Release notes &amp; SHA-256 &nearr;</a>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE MACOS POPOVER SIMULATOR -->
+        <div class="hero-stage" aria-label="Interactive DisableSleep macOS menu bar preview">
+          <div class="macos-screen-frame">
+            <!-- Simulated macOS Menu Bar -->
+            <div class="macos-menubar">
+              <div class="menubar-left">
+                <span class="apple-glyph" aria-hidden="true">&#63743;</span>
+                <strong>Finder</strong>
+                <span>File</span>
+                <span>Edit</span>
+                <span>View</span>
+              </div>
+              <div class="menubar-right">
+                <button
+                  type="button"
+                  class="menubar-status-pill is-active"
+                  id="sim-menubar-btn"
+                  title="Click to toggle Lid-Closed Awake mode"
+                >
+                  <span class="menubar-icon" id="sim-menubar-icon" aria-hidden="true">
+                    <!-- Shield Bolt SVG -->
+                    <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor">
+                      <path d="M10 1.8 3.5 4.5v4.8c0 4.55 2.77 8.67 6.5 9.9 3.73-1.23 6.5-5.35 6.5-9.9V4.5L10 1.8Zm.65 4.2-.95 3.1h2.2l-2.55 4.9.65-3.3H7.8l2.85-4.7Z"/>
+                    </svg>
+                  </span>
+                  <span class="menubar-timer" id="sim-menubar-timer">2h00m</span>
+                </button>
+                <span class="menubar-sys-item">100%</span>
+                <span class="menubar-sys-item">Fri 22:08</span>
+              </div>
+            </div>
+
+            <!-- Simulated NSPopover -->
+            <div class="popover-wrapper">
+              <div class="popover-caret" aria-hidden="true"></div>
+              <div class="macos-popover is-awake" id="sim-popover">
+                <!-- Hero Status Card -->
+                <div class="pop-hero-card" id="sim-hero-card">
+                  <div class="pop-status-orb" id="sim-orb">
+                    <svg id="sim-icon-awake" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                      <path d="M12 2.1 4.2 5.35v5.75c0 5.45 3.33 10.4 7.8 11.88 4.47-1.48 7.8-6.43 7.8-11.88V5.35L12 2.1Zm.78 5.05-1.14 3.72h2.64l-3.06 5.88.78-3.96H9.36l3.42-5.64Z"/>
+                    </svg>
+                    <svg id="sim-icon-sleep" class="hidden" viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true">
+                      <path d="M11.6 3.2a8.9 8.9 0 1 0 9.2 11.45.75.75 0 0 0-1.02-.88A7.4 7.4 0 0 1 10.43 4.4a.75.75 0 0 0 .15-1.18.77.77 0 0 0 1.02-.02Zm4.9.8h3.7a.6.6 0 0 1 .47.97L18.3 8h2.3a.6.6 0 0 1 0 1.2h-3.7a.6.6 0 0 1-.47-.97L18.8 5.2h-2.3a.6.6 0 0 1 0-1.2Z"/>
+                    </svg>
+                  </div>
+
+                  <div class="pop-status-text">
+                    <div class="pop-status-title" id="sim-status-title">Lid-Closed Awake</div>
+                    <div class="pop-status-sub is-accent" id="sim-status-sub">Safe to close lid &bull; 2:00:00 left</div>
+                  </div>
+
+                  <button type="button" class="pop-toggle-btn" id="sim-toggle-btn">Turn Off</button>
+                </div>
+
+                <!-- Duration Presets -->
+                <div class="pop-section">
+                  <div class="pop-section-head">
+                    <span class="pop-section-label">
+                      <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true">
+                        <path d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM8.75 4.75v3.19l2.03 1.22a.75.75 0 1 1-.76 1.29l-2.4-1.44A.75.75 0 0 1 7.25 8.37V4.75a.75.75 0 0 1 1.5 0Z"/>
+                      </svg>
+                      Keep Awake Duration
+                    </span>
+                    <span class="pop-live-countdown" id="sim-section-countdown">2:00:00</span>
+                  </div>
+
+                  <div class="pop-chip-grid" role="group" aria-label="Keep Awake Duration">
+                    <button type="button" class="pop-chip" data-duration="0">&infin; Until Off</button>
+                    <button type="button" class="pop-chip" data-duration="1800">30m</button>
+                    <button type="button" class="pop-chip" data-duration="3600">1h</button>
+                    <button type="button" class="pop-chip is-selected" data-duration="7200">2h</button>
+                    <button type="button" class="pop-chip" data-duration="14400">4h</button>
+                    <button type="button" class="pop-chip" data-duration="28800">8h</button>
+                  </div>
+                </div>
+
+                <div class="pop-divider"></div>
+
+                <!-- Power & Preferences -->
+                <div class="pop-settings">
+                  <div class="pop-battery-row">
+                    <svg viewBox="0 0 20 12" width="18" height="12" fill="currentColor" aria-hidden="true">
+                      <rect x="0.75" y="1.25" width="16" height="9.5" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                      <rect x="2.4" y="2.9" width="11.5" height="6.2" rx="1"/>
+                      <path d="M18 4.2v3.6a1.2 1.2 0 0 0 0-3.6Z"/>
+                    </svg>
+                    <span>88% &bull; Battery &bull; 6h 40m left</span>
+                  </div>
+
+                  <div class="pop-setting-row">
+                    <span>Low-Battery Auto-Sleep</span>
+                    <div class="pop-segmented" role="group" aria-label="Low-Battery Auto-Sleep">
+                      <button type="button" data-cutoff="off">Off</button>
+                      <button type="button" class="is-selected" data-cutoff="10">10%</button>
+                      <button type="button" data-cutoff="15">15%</button>
+                      <button type="button" data-cutoff="20">20%</button>
+                    </div>
+                  </div>
+
+                  <label class="pop-switch-row">
+                    <span>Keep Display On (Lid Open)</span>
+                    <input type="checkbox" id="sim-display-toggle" />
+                    <span class="pop-switch"></span>
+                  </label>
+
+                  <label class="pop-switch-row">
+                    <span>Show Status Badge in Menu Bar</span>
+                    <input type="checkbox" id="sim-badge-toggle" checked />
+                    <span class="pop-switch"></span>
+                  </label>
+
+                  <label class="pop-switch-row">
+                    <span>Launch at Login</span>
+                    <input type="checkbox" id="sim-login-toggle" checked />
+                    <span class="pop-switch"></span>
+                  </label>
+                </div>
+
+                <div class="pop-divider"></div>
+
+                <div class="pop-footer">
+                  <span>&#8997;-Click menu icon to quick-toggle</span>
+                  <span class="pop-quit" id="sim-quit-label">&#9211; Restore Sleep &amp; Quit</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="stage-caption">Interactive preview &mdash; click <strong>Turn Off / Turn On</strong> or pick a timer preset above.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES BENTO -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Engineered Properly</span>
+          <h2>Built for long-running tasks &amp; AI agents</h2>
+          <p>
+            No AppleScript hacks, no repeated password dialogs, and zero risk of leaving your Mac permanently stuck awake after quitting.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card feature-card-highlight">
+            <div class="feature-icon amber">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m13 8-2 4h3l-2 4"/>
+              </svg>
+            </div>
+            <h3>Zero Password Popups</h3>
+            <p>
+              Powered by a code-signed <code>SMAppService</code> XPC LaunchDaemon. Approve background access once in System Settings, then toggle lid-closed awake mode in milliseconds — or simply <strong>&#8997;-Click</strong> / <strong>Right-Click</strong> the menu bar icon.
+            </p>
+          </article>
+
+          <article class="feature-card feature-card-highlight">
+            <div class="feature-icon emerald">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/>
+                <circle cx="12" cy="12" r="4"/>
+              </svg>
+            </div>
+            <h3>Kernel Crash &amp; Quit Safety</h3>
+            <p>
+              Most <code>pmset</code> wrappers leave macOS stuck with <code>SleepDisabled = 1</code> if the app crashes. <code>DisableSleepHelper</code> monitors the app’s PID via kernel <code>kqueue</code> (<code>NOTE_EXIT</code>) and restores normal sleep the instant the process exits.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="16" height="10" rx="2"/>
+                <line x1="22" y1="11" x2="22" y2="13"/>
+                <line x1="6" y1="11" x2="6" y2="13"/>
+                <line x1="10" y1="11" x2="10" y2="13"/>
+              </svg>
+            </div>
+            <h3>Low-Battery Auto-Sleep</h3>
+            <p>
+              Reads real-time power state directly from <code>IOKit</code> without spawning subprocesses and automatically restores sleep at <strong>10%</strong>, <strong>15%</strong>, or <strong>20%</strong> on battery power.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <polyline points="12 7 12 12 15.5 14"/>
+              </svg>
+            </div>
+            <h3>Countdown Timers</h3>
+            <p>
+              Keep your Mac awake indefinitely (<code>&infin;</code>) or select <strong>30m</strong>, <strong>1h</strong>, <strong>2h</strong>, <strong>4h</strong>, or <strong>8h</strong> with a live monospaced countdown badge right in the macOS menu bar.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="12" rx="2"/>
+                <line x1="2" y1="20" x2="22" y2="20"/>
+              </svg>
+            </div>
+            <h3>Headless &amp; Unplugged Clamshell</h3>
+            <p>
+              Combines <code>pmset disablesleep</code> with <code>IOPMAssertion</code> (<code>PreventUserIdleSystemSleep</code>) so Wi-Fi, CPU, and background tasks stay awake with no external monitor or charger required.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"/>
+                <polyline points="8 6 2 12 8 18"/>
+              </svg>
+            </div>
+            <h3>Tiny Native Swift 6 Binary</h3>
+            <p>
+              Universal <code>arm64</code> + <code>x86_64</code> binary (~1.5&nbsp;MB) built with pure AppKit &amp; SwiftUI. Zero Electron bloat, zero network connections, and zero analytics or telemetry.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARISON -->
+    <section class="section section-alt" id="comparison">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">How It Compares</span>
+          <h2>Why <code>caffeinate</code> alone isn’t enough</h2>
+          <p>
+            Standard idle-sleep assertions stop working the moment you close your MacBook lid on battery power.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th class="col-featured">DisableSleep</th>
+                <th><code>caffeinate -i</code></th>
+                <th>Manual <code>sudo pmset</code></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Stays awake with MacBook lid closed (unplugged)</td>
+                <td class="col-featured"><span class="check">&#10003; Yes</span></td>
+                <td><span class="cross">&#10005; Sleeps immediately</span></td>
+                <td><span class="check">&#10003; Yes</span></td>
+              </tr>
+              <tr>
+                <td>1-click toggle without typing <code>sudo</code> password</td>
+                <td class="col-featured"><span class="check">&#10003; Instant XPC</span></td>
+                <td><span class="muted">Terminal only</span></td>
+                <td><span class="cross">&#10005; Password every time</span></td>
+              </tr>
+              <tr>
+                <td>Automatically restores sleep on quit or crash</td>
+                <td class="col-featured"><span class="check">&#10003; Kernel kqueue guard</span></td>
+                <td><span class="check">&#10003; Yes</span></td>
+                <td><span class="cross">&#10005; Stays stuck awake</span></td>
+              </tr>
+              <tr>
+                <td>Low-battery automatic sleep cutoff</td>
+                <td class="col-featured"><span class="check">&#10003; 10% / 15% / 20%</span></td>
+                <td><span class="cross">&#10005; Drains to 0%</span></td>
+                <td><span class="cross">&#10005; Drains to 0%</span></td>
+              </tr>
+              <tr>
+                <td>Menu bar countdown timers &amp; status indicator</td>
+                <td class="col-featured"><span class="check">&#10003; Built-in</span></td>
+                <td><span class="cross">&#10005; None</span></td>
+                <td><span class="cross">&#10005; None</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTALL GUIDE -->
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">One-Time Setup</span>
+          <h2>Ready in three quick steps</h2>
+          <p>Works on every Apple Silicon and Intel Mac running macOS 13 Ventura or later.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Download &amp; Drag to Applications</h3>
+            <p>
+              Download <a href="https://github.com/FBukovina/disablesleep-app/releases/latest/download/DisableSleep-1.0.0.dmg" data-dmg-link>DisableSleep-1.0.0.dmg</a>, open the disk image, and drag <strong>DisableSleep</strong> into your <strong>Applications</strong> folder.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>First Launch Approval</h3>
+            <p>
+              DisableSleep is signed and distributed directly for free outside the Mac App Store without Apple notarization. On first launch, choose <strong>System Settings &rarr; Privacy &amp; Security &rarr; Open Anyway</strong>, or run:
+            </p>
+            <div class="code-snippet">
+              <code id="quarantine-cmd">xattr -cr /Applications/DisableSleep.app</code>
+              <button type="button" class="copy-btn" data-copy-target="quarantine-cmd">Copy</button>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Allow Background Helper Once</h3>
+            <p>
+              Click <strong>Allow in System Settings&hellip;</strong> inside the DisableSleep menu bar popover and flip on <strong>DisableSleep</strong> under <strong>General &rarr; Login Items &amp; Extensions &rarr; Allow in the Background</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Checksum & Free Download Banner -->
+        <div class="download-banner">
+          <div class="download-banner-main">
+            <img src="./assets/app-icon.png" alt="" width="56" height="56" class="banner-app-icon" />
+            <div>
+              <h3>Download DisableSleep <span data-version-text>1.0.0</span></h3>
+              <p>Free forever &bull; Universal macOS 13.0+ (<code>arm64</code> &amp; <code>x86_64</code>) &bull; Zero ads or tracking</p>
+              <div class="sha-row">
+                <span class="sha-label">DMG SHA-256:</span>
+                <code class="sha-value" id="dmg-sha256" data-dmg-sha>938b69eee3425410dade5857949d9bfcf74f350f028632598aee00323b092ee4</code>
+              </div>
+            </div>
+          </div>
+          <div class="download-banner-actions">
+            <a
+              href="https://github.com/FBukovina/disablesleep-app/releases/latest/download/DisableSleep-1.0.0.dmg"
+              class="btn btn-amber btn-lg"
+              data-dmg-link
+            >
+              Download .dmg (Free)
+            </a>
+            <a
+              href="https://github.com/FBukovina/disablesleep-app/releases/latest/download/DisableSleep-1.0.0-macOS.zip"
+              class="btn btn-ghost"
+              data-zip-link
+            >
+              Download .zip
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt" id="faq">
+      <div class="container container-narrow">
+        <div class="section-header">
+          <span class="section-kicker">FAQ</span>
+          <h2>Common questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Is DisableSleep completely free?</summary>
+            <p>
+              Yes — 100% free to download and use with every feature unlocked. There are no subscriptions, trial limits, ads, or analytics.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Is it safe to close my MacBook lid in a backpack?</summary>
+            <p>
+              DisableSleep is designed for keeping your Mac awake on a desk, stand, or ventilated space with the lid closed (for example while running coding agents, SSH sessions, or long builds). Before putting your MacBook inside a sealed sleeve or backpack, click <strong>Turn Off</strong> (or <strong>&#8997;-Click</strong> the menu bar icon) so your Mac sleeps normally and stays cool.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>What happens if DisableSleep quits, Force Quits, or crashes?</summary>
+            <p>
+              Normal macOS sleep is restored immediately. The background XPC helper watches the app process using a kernel <code>kqueue</code> <code>NOTE_EXIT</code> descriptor and resets <code>pmset -a disablesleep 0</code> the instant the app exits.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>How do I uninstall DisableSleep cleanly?</summary>
+            <p>
+              Quit DisableSleep from its menu bar popover (which automatically restores normal sleep and unloads any active power assertions), toggle it off in <strong>System Settings &rarr; General &rarr; Login Items &amp; Extensions</strong> if desired, and move <code>/Applications/DisableSleep.app</code> to the Trash.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="./assets/app-icon.png" alt="" width="24" height="24" />
+        <span><strong>DisableSleep</strong> &mdash; crafted by <a href="https://github.com/FBukovina" target="_blank" rel="noopener">Filip Bukovina</a></span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/FBukovina/disablesleep-app/releases/latest" target="_blank" rel="noopener">Latest Release</a>
+        <a href="https://github.com/FBukovina/disablesleep-app/releases/latest/download/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
