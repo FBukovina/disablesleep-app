@@ -1,22 +1,22 @@
 {
   "name": "DisableSleep",
-  "version": "1.0.0",
-  "build": "1",
-  "tag": "v1.0.0",
+  "version": "1.1.0",
+  "build": "2",
+  "tag": "v1.1.0",
   "minimumSystemVersion": "13.0",
   "architectures": ["arm64", "x86_64"],
   "dmg": {
-    "filename": "DisableSleep-1.0.0.dmg",
-    "url": "https://github.com/FBukovina/disablesleep-app/releases/download/v1.0.0/DisableSleep-1.0.0.dmg",
-    "latestUrl": "https://github.com/FBukovina/disablesleep-app/releases/latest/download/DisableSleep-1.0.0.dmg",
-    "sha256": "938b69eee3425410dade5857949d9bfcf74f350f028632598aee00323b092ee4",
-    "sizeBytes": 1739252
+    "filename": "DisableSleep-1.1.0.dmg",
+    "url": "https://github.com/FBukovina/disablesleep-app/releases/download/v1.1.0/DisableSleep-1.1.0.dmg",
+    "latestUrl": "https://github.com/FBukovina/disablesleep-app/releases/latest/download/DisableSleep-1.1.0.dmg",
+    "sha256": "2bb67de67cbf2dce34b867b74cf9679dce740c9d00d455f6345d65bee932681f",
+    "sizeBytes": 1230230
   },
   "zip": {
-    "filename": "DisableSleep-1.0.0-macOS.zip",
-    "url": "https://github.com/FBukovina/disablesleep-app/releases/download/v1.0.0/DisableSleep-1.0.0-macOS.zip",
-    "latestUrl": "https://github.com/FBukovina/disablesleep-app/releases/latest/download/DisableSleep-1.0.0-macOS.zip",
-    "sha256": "b28c133a239cd14507c1e8132c398370f102299cf9abdca5970707287e9640fc",
-    "sizeBytes": 1471651
+    "filename": "DisableSleep-1.1.0-macOS.zip",
+    "url": "https://github.com/FBukovina/disablesleep-app/releases/download/v1.1.0/DisableSleep-1.1.0-macOS.zip",
+    "latestUrl": "https://github.com/FBukovina/disablesleep-app/releases/latest/download/DisableSleep-1.1.0-macOS.zip",
+    "sha256": "dfc6d75eb7a787769794f3f2f2992a69d3edd6571fb438d6e246eede0f24ab08",
+    "sizeBytes": 1156112
   }
 }

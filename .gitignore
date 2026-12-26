@@ -1,0 +1,11 @@
+# Build outputs & packaged binaries
+build/
+dist/
+DisableSleep.app/
+*.dmg
+*.zip
+
+# macOS & tooling
+.DS_Store
+.swiftpm/
+*.xcuserdata/
